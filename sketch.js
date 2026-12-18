@@ -111,6 +111,7 @@ function draw() {
   rect(200, height, width, 10);
   text("rotationX = " + rotationX, 10, 120);
 
+  angleMode(DEGREES);
   engine.gravity.x = -sin(-rotationY);
   engine.gravity.y = -sin(-rotationX);
 }
