@@ -54,9 +54,9 @@ function setup() {
   //     }).catch(console.error);
   //   });
   // }
-  if (!hasSensorPermission){
-    begPermission();
-  }
+  // if (!hasSensorPermission){
+  //   begPermission();
+  // }
 
   // create an engine
   engine = Engine.create();
