@@ -88,13 +88,13 @@ function setup() {
 
 }
 
-function mouseDragged() {
-  //boxes.push(new Box(mouseX, mouseY, 10, 10));
-  const dx = -(width / 2.0 - mouseX) / width;
-  const dy = -(height / 2.0 - mouseY) / height;
-  engine.gravity.x = dx;
-  engine.gravity.y = dy;
-}
+// function mouseDragged() {
+//   //boxes.push(new Box(mouseX, mouseY, 10, 10));
+//   const dx = -(width / 2.0 - mouseX) / width;
+//   const dy = -(height / 2.0 - mouseY) / height;
+//   engine.gravity.x = dx;
+//   engine.gravity.y = dy;
+// }
 
 function draw() {
   // Set background color  
@@ -110,4 +110,7 @@ function draw() {
   rectMode(CENTER);
   rect(200, height, width, 10);
   text("rotationX = " + rotationX, 10, 120);
+
+  engine.gravity.x = -sin(-rotationY);
+  engine.gravity.y = -sin(-rotationX);
 }
