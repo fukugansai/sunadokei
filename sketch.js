@@ -38,7 +38,8 @@ function touchEnded() {
 
 function setup() {
   // Create a Canvas
-  createCanvas(375, 667);
+  //createCanvas(375, 667);
+  createCanvas(375-8, 667-8);
   // iOS向けセンサ許可
   // if (
   //   typeof(DeviceOrientationEvent) !== 'undefined' &&
@@ -76,8 +77,8 @@ function setup() {
 
   // create a boxes
   //box1 = new Box(100, 100, 80, 80);
-  for (let i=0; i<100; i++) {
-    boxes.push(new Box(random(150, 250), 370, 10, 10));
+  for (let i=0; i<400; i++) {
+    boxes.push(new Box(random(150, 250), random(370-50,370+50), 5, 5));
   }
 
   // create runner
