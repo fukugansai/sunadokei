@@ -36,10 +36,17 @@ function touchEnded() {
   }
 }
 
+// 固定サイズをこのへんにまとめておこう
+const TBW = 260;
+const TH = 40;
+let AR = 20;
+const S = 10;
+const GH = 20;
+
 function setup() {
   // Create a Canvas
   //createCanvas(375, 667);
-  createCanvas(375-16, 667-16);
+  createCanvas(375-15, 667-17);
   // iOS向けセンサ許可
   // if (
   //   typeof(DeviceOrientationEvent) !== 'undefined' &&
@@ -64,16 +71,32 @@ function setup() {
   engine.gravity.y = -1.0;
 
   // 地面を追加する
+  let AR = (width - TBW)/2;
   let mode = {isStatic: true};
   rectMode(CENTER);
-  groundb = Bodies.rectangle(width/2, height-25, width, 50, mode);
+  groundb = Bodies.rectangle(width/2, height-TH/2, width, TH, mode);
   Composite.add(engine.world, groundb);
-  groundl = Bodies.rectangle(25, height/2, 50, height, mode);
+  groundl = Bodies.rectangle(AR/2, height/2, AR, height, mode);
   Composite.add(engine.world, groundl);
-  groundr = Bodies.rectangle(width-25, height/2, 50, height, mode);
+  groundr = Bodies.rectangle(width-AR/2, height/2, AR, height, mode);
   Composite.add(engine.world, groundr);
-  groundt = Bodies.rectangle(width/2, 25, width, 50, mode);
+  groundt = Bodies.rectangle(width/2, TH/2, width, TH, mode);
   Composite.add(engine.world, groundt);
+
+  // 三角形の壁も追加しましょうかねえ
+  const verticesl = [
+    { x: AR, y: TH + GH },
+    { x: AR, y: height - (TH + GH ) },
+    { x: width/2-S/2, y: height / 2 }
+  ];
+  const trianglel = Bodies.fromVertices(80, height/2, [verticesl], mode);
+  const verticesr = [
+    { x: width-AR, y: height - (TH + GH)},
+    { x: width-AR, y: TH + GH },
+    { x: width/2+S/2, y: height / 2 }
+  ];
+  const triangler = Bodies.fromVertices(280, height/2, [verticesr], mode);
+  Composite.add(engine.world, [trianglel, triangler]);
 
   // create a boxes
   //box1 = new Box(100, 100, 80, 80);
@@ -89,13 +112,13 @@ function setup() {
 
 }
 
-// function mouseDragged() {
-//   //boxes.push(new Box(mouseX, mouseY, 10, 10));
-//   const dx = -(width / 2.0 - mouseX) / width;
-//   const dy = -(height / 2.0 - mouseY) / height;
-//   engine.gravity.x = dx;
-//   engine.gravity.y = dy;
-// }
+function mouseDragged() {
+  //boxes.push(new Box(mouseX, mouseY, 10, 10));
+  const dx = -(width / 2.0 - mouseX) / width;
+  const dy = -(height / 2.0 - mouseY) / height;
+  engine.gravity.x = dx;
+  engine.gravity.y = dy;
+}
 
 function draw() {
   // Set background color  
@@ -106,10 +129,10 @@ function draw() {
     boxes[i].show();
   }
 
-  noStroke();
-  fill(170);
-  rectMode(CENTER);
-  rect(200, height, width, 10);
+  // noStroke();
+  // fill(170);
+  // rectMode(CENTER);
+  // rect(200, height, width, 10);
 //  text("rotationX = " + rotationX, 10, 120);
 
   angleMode(DEGREES);
