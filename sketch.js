@@ -39,7 +39,7 @@ function touchEnded() {
 function setup() {
   // Create a Canvas
   //createCanvas(375, 667);
-  createCanvas(375-8, 667-8);
+  createCanvas(375-16, 667-16);
   // iOS向けセンサ許可
   // if (
   //   typeof(DeviceOrientationEvent) !== 'undefined' &&
