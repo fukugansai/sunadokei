@@ -89,19 +89,21 @@ function setup() {
     { x: AR, y: height - (TH + GH ) },
     { x: width/2-S/2, y: height / 2 }
   ];
-  const trianglel = Bodies.fromVertices(80, height/2, [verticesl], mode);
+  const centl = (2*AR+width/2-S/2)/3;
+  const trianglel = Bodies.fromVertices(centl, height/2, [verticesl], mode);
   const verticesr = [
     { x: width-AR, y: height - (TH + GH)},
     { x: width-AR, y: TH + GH },
     { x: width/2+S/2, y: height / 2 }
   ];
-  const triangler = Bodies.fromVertices(280, height/2, [verticesr], mode);
+  const centr = width - centl;
+  const triangler = Bodies.fromVertices(centr, height/2, [verticesr], mode);
   Composite.add(engine.world, [trianglel, triangler]);
 
   // create a boxes
   //box1 = new Box(100, 100, 80, 80);
-  for (let i=0; i<400; i++) {
-    boxes.push(new Box(random(150, 250), random(370-50,370+50), 5, 5));
+  for (let i=0; i<1600; i++) {
+    boxes.push(new Box(random(150, 250), random(370-50,370+50), 2, 2));
   }
 
   // create runner
@@ -136,6 +138,6 @@ function draw() {
 //  text("rotationX = " + rotationX, 10, 120);
 
   angleMode(DEGREES);
-  engine.gravity.x = -sin(-rotationY);
-  engine.gravity.y = -sin(-rotationX);
+  engine.gravity.x = -0.1*sin(-rotationY);
+  engine.gravity.y = -0.5*sin(-rotationX);
 }
