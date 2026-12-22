@@ -38,33 +38,15 @@ function touchEnded() {
 
 // 固定サイズをこのへんにまとめておこう
 const TBW = 260;
-const TH = 40;
+const TH = 80;
 let AR = 20;
 const S = 10;
-const GH = 20;
+const GH = 120;
 
 function setup() {
   // Create a Canvas
   //createCanvas(375, 667);
   createCanvas(375-15, 667-17);
-  // iOS向けセンサ許可
-  // if (
-  //   typeof(DeviceOrientationEvent) !== 'undefined' &&
-  //   typeof(DeviceOrientationEvent.requestPermission) === 'function'
-  // ) {
-  //   let permissionButton = createButton('センサを許可する');
-  //   permissionButton.center();
-  //   permissionButton.mousePressed(() => {
-  //     DeviceOrientationEvent.requestPermission().then(response => {
-  //       if (response === 'granted') {
-  //         permissionButton.remove();
-  //       }
-  //     }).catch(console.error);
-  //   });
-  // }
-  // if (!hasSensorPermission){
-  //   begPermission();
-  // }
 
   // create an engine
   engine = Engine.create();
@@ -103,7 +85,7 @@ function setup() {
   // create a boxes
   //box1 = new Box(100, 100, 80, 80);
   for (let i=0; i<1600; i++) {
-    boxes.push(new Box(random(150, 250), random(370-50,370+50), 2, 2));
+    boxes.push(new Box(random(150, 250), random(height-200,height-100), 3, 3));
   }
 
   // create runner
