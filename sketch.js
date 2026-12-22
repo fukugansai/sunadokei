@@ -43,6 +43,13 @@ let AR = 20;
 const S = 10;
 const GH = 120;
 
+// 砂時計の背景画像
+let sunadokeihaikei;
+
+function preload() {
+  sunadokeihaikei = loadImage("砂時計背景.PNG");
+}
+
 function setup() {
   // Create a Canvas
   //createCanvas(375, 667);
@@ -96,17 +103,18 @@ function setup() {
 
 }
 
-function mouseDragged() {
-  //boxes.push(new Box(mouseX, mouseY, 10, 10));
-  const dx = -(width / 2.0 - mouseX) / width;
-  const dy = -(height / 2.0 - mouseY) / height;
-  engine.gravity.x = dx;
-  engine.gravity.y = dy;
-}
+// function mouseDragged() {
+//   //boxes.push(new Box(mouseX, mouseY, 10, 10));
+//   const dx = -(width / 2.0 - mouseX) / width;
+//   const dy = -(height / 2.0 - mouseY) / height;
+//   engine.gravity.x = dx;
+//   engine.gravity.y = dy;
+// }
 
 function draw() {
   // Set background color  
   background(51);
+  image(sunadokeihaikei, 0, 0);//画像を表示
 
   // draw the box
   for (let i=0; i<boxes.length; i++) {
