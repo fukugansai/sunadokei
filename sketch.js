@@ -128,6 +128,7 @@ function draw() {
 //  text("rotationX = " + rotationX, 10, 120);
 
   angleMode(DEGREES);
-  engine.gravity.x = -0.1*sin(-rotationY);
-  engine.gravity.y = -0.5*sin(-rotationX);
+  const indx = 0.5;
+  engine.gravity.x = -indx*sin(-rotationY)*cos(-rotationX);
+  engine.gravity.y = -indx*sin(-rotationX);
 }
